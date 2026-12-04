@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>ผลสำรวจการใช้มือถือ (สำหรับครูเท่านั้น)</title>
+<style>
+:root{--pri:#123b7a;--err:#c0392b}
+body{font-family:system-ui,Tahoma,sans-serif;margin:0;background:#f3f6fb;color:#1d2433}
+header{background:#123b7a;color:#fff;padding:16px}
+main{padding:16px}
+.warn{background:#fff3cd;border:1px solid #e6d089;padding:10px 12px;border-radius:8px;margin:0 0 12px}
+input,button{font:inherit;padding:10px 12px;border-radius:8px}
+input{border:1.5px solid #dbe2ee;min-width:220px}
+button{background:#123b7a;color:#fff;border:0;font-weight:700;cursor:pointer}
+a.btn{display:inline-block;background:#123b7a;color:#fff;text-decoration:none;padding:10px 14px;border-radius:8px;margin:8px 8px 12px 0}
+table{border-collapse:collapse;background:#fff;width:100%;font-size:13px}
+th,td{border:1px solid #ddd;padding:6px 8px;vertical-align:top;white-space:nowrap}
+th{background:#123b7a;color:#fff;position:sticky;top:0}
+.err{color:var(--err)}
+</style>
+</head>
+<body>
+<header>
+  <h1>ผลสำรวจการใช้มือถือของนักเรียน</h1>
+  <p>โรงเรียนปิยมิตรวิทยา · สำหรับครูเท่านั้น ห้ามแชร์ลิงก์ที่มีรหัสเข้าถึงให้นักเรียน</p>
+</header>
+<main>
+  <div class="warn">หน้านี้เป็นความลับ ใช้ดูคำตอบและดาวน์โหลด CSV เพื่อนำไปวางในชีตส่วนตัว</div>
+  <form id="gate">
+    <label>รหัสเข้าถึงของครู<br>
+      <input id="token" type="password" autocomplete="off" required>
+    </label>
+    <button type="submit">เปิดดูคำตอบ</button>
+  </form>
+  <p id="status"></p>
+  <div id="result" style="display:none">
+    <a class="btn" id="csv" href="#">ดาวน์โหลด CSV</a>
+    <div style="overflow:auto"><table><thead><tr>
+      <th>เวลาที่ส่ง (เวลาไทย)</th><th>เลขประจำตัว</th><th>ชั้น</th><th>ห้อง</th>
+      <th>เช้า</th><th>เช้า (อื่น ๆ)</th><th>กลางวัน</th><th>กลางวัน (อื่น ๆ)</th>
+      <th>เย็น</th><th>เย็น (อื่น ๆ)</th><th>แอปที่นานสุด</th><th>เวลารวม/วัน</th>
+      <th>กิจกรรมที่มากสุด</th><th>กิจกรรมอื่น</th><th>กิจกรรมที่อยากได้</th><th>อยากได้อื่น</th>
+      <th>ข้อเสนอแนะ</th><th>รหัสอ้างอิง</th>
+    </tr></thead><tbody id="tbody"></tbody></table></div>
+  </div>
+</main>
+<script>
+(function(){
+  var API = "https://flqejubdqeyynmkphcho.supabase.co/functions/v1/phone-survey";
+  function esc(s){ return String(s??"").replace(/[&<>"]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]); }); }
+  function join(a){ return Array.isArray(a) ? a.join(", ") : ""; }
+  var q = new URLSearchParams(location.search).get("admin");
+  if(q) document.getElementById("token").value = q;
+  document.getElementById("gate").addEventListener("submit", async function(e){
+    e.preventDefault();
+    var token = document.getElementById("token").value.trim();
+    var status = document.getElementById("status");
+    status.textContent = "กำลังโหลด..."; status.className="";
+    try{
+      var res = await fetch(API + "?admin=" + encodeURIComponent(token), { headers: { "Accept": "application/json" } });
+      var data = await res.json();
+      if(!res.ok){ status.textContent = data.error || "รหัสไม่ถูกต้อง"; status.className="err"; return; }
+      var rows = data.rows || [];
+      status.textContent = "มีคำตอบแล้ว " + rows.length + " คน";
+      var tb = document.getElementById("tbody");
+      tb.innerHTML = rows.length ? rows.map(function(r){
+        return "<tr>"+[r.submitted_at_th,r.student_no,r.grade,r.room,join(r.morning),r.morning_other,join(r.lunch),r.lunch_other,join(r.evening),r.evening_other,r.longest_app,r.daily_time,r.top_activity,r.top_activity_other,join(r.wanted_activities),r.wanted_other,r.suggestions,r.id].map(esc).map(function(c){return "<td>"+c+"</td>";}).join("")+"</tr>";
+      }).join("") : '<tr><td colspan="18">ยังไม่มีคำตอบ</td></tr>';
+      document.getElementById("csv").href = API + "?admin=" + encodeURIComponent(token) + "&csv=1";
+      document.getElementById("result").style.display="block";
+    }catch(ex){
+      status.textContent="โหลดไม่สำเร็จ"; status.className="err";
+    }
+  });
+})();
+</script>
+</body>
+</html>

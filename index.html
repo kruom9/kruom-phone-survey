@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#123b7a">
+<title>แบบสำรวจการใช้มือถือของนักเรียน | โรงเรียนปิยมิตรวิทยา</title>
+<style>
+:root{--pri:#123b7a;--pri2:#1f5fbf;--acc:#e0a526;--bg:#f3f6fb;--card:#fff;--ink:#1d2433;--mut:#5b6476;--ok:#1e8e5a;--err:#c0392b;--line:#dbe2ee}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Sans Thai",sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.55;padding-bottom:28px}
+header.top{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;padding:18px 16px 20px}
+header.top .wrap{max-width:720px;margin:0 auto}
+.school{font-size:14px;opacity:.92}
+h1{font-size:19px;margin:4px 0 8px;line-height:1.35}
+.lead{margin:0;font-size:15px;opacity:.95}
+.wrap{max-width:720px;margin:0 auto;padding:0 14px}
+.card{background:var(--card);border-radius:16px;box-shadow:0 2px 10px rgba(18,59,122,.07);padding:16px 14px 12px;margin:14px 0;border:1px solid #e8edf5}
+.q{font-weight:700;margin:0 0 4px}
+.req::after{content:" *";color:var(--err)}
+.hint{font-size:14px;color:var(--mut);margin:0 0 10px}
+label.fld{display:block;font-weight:600;margin:0 0 6px}
+input[type=text],input[type=tel],select,textarea{width:100%;font:inherit;font-size:17px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff}
+textarea{min-height:88px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--pri2);box-shadow:0 0 0 3px rgba(31,95,191,.15)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.opt{display:flex;align-items:flex-start;gap:10px;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;margin:7px 0;cursor:pointer;background:#fff}
+.opt input{margin-top:3px;width:20px;height:20px;accent-color:var(--pri2);flex:none}
+.opt.sel{border-color:var(--pri2);background:#eef4ff}
+.other{display:none;margin:4px 0 8px}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:14px 16px;font:inherit;font-size:18px;font-weight:700;cursor:pointer;background:var(--pri);color:#fff;margin:8px 0 20px}
+.btn:disabled{opacity:.65;cursor:wait}
+.msg{margin:8px 0 0;font-size:15px;border-radius:10px;padding:10px 12px;display:none}
+.msg.err{display:block;background:#fdecea;color:var(--err)}
+.done{display:none;text-align:center;padding:28px 16px}
+.done h2{color:var(--ok);margin:0 0 8px}
+.pdpa{font-size:13px;color:var(--mut);background:#f7f9fc;border-radius:12px;padding:10px 12px;margin-top:8px}
+.hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:8px 12px 24px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="school">โรงเรียนปิยมิตรวิทยา ฝ่ายมัธยม · อ.เชียงคำ จ.พะเยา</div>
+  <h1>แบบสำรวจการใช้มือถือของนักเรียน</h1>
+  <p class="lead">ใช้เวลาประมาณ 2 นาที ไม่มีคำตอบถูกหรือผิด กรุณาตอบตามจริง ข้อมูลจะเก็บเป็นความลับ และนำไปออกแบบกิจกรรมเรียนรู้ให้เหมาะสมกับนักเรียน</p>
+</div></header>
+<main class="wrap">
+  <div id="thanks" class="card done">
+    <h2>ส่งคำตอบเรียบร้อยแล้ว ขอบคุณครับ</h2>
+    <p>นักเรียนสามารถเก็บมือถือได้เลย ไม่ต้องส่งซ้ำ</p>
+  </div>
+  <form id="survey" autocomplete="off">
+    <div class="hp" aria-hidden="true"><input type="text" name="website" tabindex="-1"></div>
+    <div class="card">
+      <label class="fld req" for="student_no">เลขประจำตัวนักเรียน</label>
+      <p class="hint">ไม่ต้องกรอกเลขบัตรประชาชน กรอกเฉพาะเลขประจำตัวนักเรียนของโรงเรียน 3–6 หลัก</p>
+      <input id="student_no" name="student_no" type="tel" inputmode="numeric" pattern="[0-9]{3,6}" maxlength="6" required placeholder="เช่น 1234">
+      <div class="row2">
+        <div>
+          <label class="fld req" for="grade">ระดับชั้น</label>
+          <select id="grade" name="grade" required>
+            <option value="" selected disabled>เลือกชั้น</option>
+            <option>ม.1</option><option>ม.2</option><option>ม.3</option>
+            <option>ม.4</option><option>ม.5</option><option>ม.6</option>
+          </select>
+        </div>
+        <div>
+          <label class="fld req" for="room">ห้อง</label>
+          <select id="room" name="room" required>
+            <option value="" selected disabled>เลือกห้อง</option>
+            <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-group="morning">
+      <p class="q req">ช่วงเช้า (ก่อนเข้าแถว/ก่อนเรียน) ส่วนใหญ่ใช้มือถือทำอะไร</p>
+      <p class="hint">เลือกได้มากกว่า 1 ข้อ</p>
+      <div class="opts"></div>
+    </div>
+    <div class="card" data-group="lunch">
+      <p class="q req">ช่วงกลางวัน ส่วนใหญ่ใช้มือถือทำอะไร</p>
+      <p class="hint">เลือกได้มากกว่า 1 ข้อ</p>
+      <div class="opts"></div>
+    </div>
+    <div class="card" data-group="evening">
+      <p class="q req">ช่วงเย็น/กลางคืน ส่วนใหญ่ใช้มือถือทำอะไร</p>
+      <p class="hint">เลือกได้มากกว่า 1 ข้อ</p>
+      <div class="opts"></div>
+    </div>
+
+    <div class="card">
+      <label class="fld" for="longest_app">แอปที่ใช้นานที่สุดต่อวัน</label>
+      <p class="hint">ไม่บังคับ เช่น TikTok, LINE, YouTube, Roblox</p>
+      <input id="longest_app" name="longest_app" type="text" maxlength="80" placeholder="พิมพ์ชื่อแอป (ถ้ามี)">
+    </div>
+
+    <div class="card" id="time-card">
+      <p class="q req">เวลาใช้มือถือรวมต่อวันโดยประมาณ</p>
+      <div id="time-opts"></div>
+    </div>
+
+    <div class="card" id="top-card">
+      <p class="q req">กิจกรรมที่ใช้เวลามากที่สุด</p>
+      <p class="hint">เลือกได้เพียง 1 ข้อ</p>
+      <div id="top-opts"></div>
+      <input class="other" id="top_activity_other" name="top_activity_other" type="text" maxlength="80" placeholder="ระบุกิจกรรมอื่น">
+    </div>
+
+    <div class="card" id="wanted-card">
+      <p class="q req">อยากให้โรงเรียนมีกิจกรรมบนมือถือแบบไหน</p>
+      <p class="hint">เลือกได้มากกว่า 1 ข้อ</p>
+      <div id="wanted-opts"></div>
+      <input class="other" id="wanted_other" name="wanted_other" type="text" maxlength="80" placeholder="ระบุเพิ่มเติม (ถ้ามี)">
+    </div>
+
+    <div class="card">
+      <label class="fld" for="suggestions">ข้อเสนอแนะ</label>
+      <p class="hint">ไม่บังคับ</p>
+      <textarea id="suggestions" name="suggestions" maxlength="500" placeholder="ถ้ามีข้อเสนอแนะ พิมพ์ได้ที่นี่"></textarea>
+      <div class="pdpa">โรงเรียนไม่เก็บชื่อ และไม่ขอเลขบัตรประชาชน คำตอบใช้เพื่อออกแบบกิจกรรมเรียนรู้ และเก็บเป็นความลับ</div>
+    </div>
+    <div class="msg" id="form-error"></div>
+    <button class="btn" type="submit" id="submit-btn">ส่งคำตอบ</button>
+  </form>
+</main>
+<footer>โรงเรียนปิยมิตรวิทยา · แบบสำรวจการใช้มือถือ</footer>
+<script>
+(function(){
+  var API = "https://flqejubdqeyynmkphcho.supabase.co/functions/v1/phone-survey";
+  var USAGE = ["เกม","โซเชียล (FB/IG/TikTok)","ดูวิดีโอ/YouTube","แชท LINE/Messenger","ฟังเพลง","อ่านข่าว/บทความ/หนังสือ","เรียน/ทำการบ้าน/ค้นข้อมูล","ไม่ได้ใช้","อื่น ๆ"];
+  var TIMES = ["น้อยกว่า 1 ชม.","1-3 ชม.","3-5 ชม.","5-7 ชม.","มากกว่า 7 ชม."];
+  var TOPS = ["เกม","โซเชียล (FB/IG/TikTok)","ดูวิดีโอ/YouTube","แชท LINE/Messenger","ฟังเพลง","อ่านข่าว/บทความ/หนังสือ","เรียน/ทำการบ้าน/ค้นข้อมูล","อื่น ๆ"];
+  var WANTED = ["ควิซสนุก ๆ","อ่านเรื่องน่ารู้สั้น ๆ","ภารกิจค้นหาข้อมูล","เกมคำศัพท์","วิดีโออธิบายความรู้","สะสมแต้ม/แข่งขันห้อง","อื่น ๆ"];
+
+  function mark(el){
+    var box = el.closest(".opt");
+    if(!box) return;
+    var input = box.querySelector("input");
+    box.classList.toggle("sel", input.checked);
+  }
+  function checks(container, name, items, type){
+    container.innerHTML = items.map(function(opt){
+      return '<label class="opt"><input type="'+type+'" name="'+name+'" value="'+opt+'"><span>'+opt+'</span></label>';
+    }).join("");
+    container.querySelectorAll("input").forEach(function(input){
+      input.addEventListener("change", function(){
+        if(type==="checkbox" && input.name && ["morning","lunch","evening"].indexOf(input.name)>=0){
+          var group = container.querySelectorAll("input");
+          if(input.value==="ไม่ได้ใช้" && input.checked){
+            group.forEach(function(o){ if(o!==input){ o.checked=false; mark(o);} });
+          } else if(input.checked){
+            group.forEach(function(o){ if(o.value==="ไม่ได้ใช้"){ o.checked=false; mark(o);} });
+          }
+        }
+        if(type==="radio"){
+          container.querySelectorAll(".opt").forEach(function(o){ o.classList.remove("sel"); });
+        }
+        mark(input);
+        var other = document.getElementById(name+"_other") || (name==="top_activity" ? document.getElementById("top_activity_other") : name==="wanted" ? document.getElementById("wanted_other") : document.querySelector('[name="'+name+'_other"]'));
+        if(other){
+          var show = false;
+          container.querySelectorAll("input").forEach(function(o){ if(o.value==="อื่น ๆ" && o.checked) show=true; });
+          other.style.display = show ? "block" : "none";
+          if(!show) other.value="";
+        }
+      });
+    });
+  }
+  document.querySelectorAll("[data-group]").forEach(function(card){
+    var name = card.getAttribute("data-group");
+    checks(card.querySelector(".opts"), name, USAGE, "checkbox");
+    var inp = document.createElement("input");
+    inp.type="text"; inp.className="other"; inp.name=name+"_other"; inp.maxLength=80; inp.placeholder="ระบุเพิ่มเติม (ถ้ามี)"; inp.autocomplete="off";
+    card.appendChild(inp);
+  });
+  checks(document.getElementById("time-opts"), "daily_time", TIMES, "radio");
+  checks(document.getElementById("top-opts"), "top_activity", TOPS, "radio");
+  checks(document.getElementById("wanted-opts"), "wanted", WANTED, "checkbox");
+
+  var form = document.getElementById("survey");
+  var err = document.getElementById("form-error");
+  var btn = document.getElementById("submit-btn");
+  function checked(name){
+    return Array.from(form.querySelectorAll('input[name="'+name+'"]:checked')).map(function(i){ return i.value; });
+  }
+  function showErr(t){ err.className="msg err"; err.textContent=t; }
+  form.addEventListener("submit", async function(e){
+    e.preventDefault();
+    err.className="msg"; err.textContent="";
+    var no = (form.student_no.value||"").trim();
+    if(!/^[0-9]{3,6}$/.test(no)){ showErr("กรอกเลขประจำตัวนักเรียน 3–6 หลัก ไม่ใช่เลขบัตรประชาชน"); form.student_no.focus(); return; }
+    if(!form.grade.value || !form.room.value){ showErr("กรุณาเลือกระดับชั้นและห้อง"); return; }
+    if(!checked("morning").length || !checked("lunch").length || !checked("evening").length || !checked("wanted").length){
+      showErr("กรุณาเลือกอย่างน้อย 1 ข้อ ในแต่ละคำถามที่มีช่องเลือก"); return;
+    }
+    if(!form.daily_time.value || !form.top_activity.value){
+      showErr("กรุณาเลือกเวลาใช้มือถือต่อวัน และกิจกรรมที่ใช้เวลามากที่สุด"); return;
+    }
+    var payload = {
+      student_no: no,
+      grade: form.grade.value,
+      room: form.room.value,
+      morning: checked("morning"),
+      morning_other: (form.morning_other.value||"").trim(),
+      lunch: checked("lunch"),
+      lunch_other: (form.lunch_other.value||"").trim(),
+      evening: checked("evening"),
+      evening_other: (form.evening_other.value||"").trim(),
+      longest_app: (form.longest_app.value||"").trim(),
+      daily_time: form.daily_time.value,
+      top_activity: form.top_activity.value,
+      top_activity_other: (form.top_activity_other.value||"").trim(),
+      wanted: checked("wanted"),
+      wanted_other: (form.wanted_other.value||"").trim(),
+      suggestions: (form.suggestions.value||"").trim(),
+      website: form.website.value
+    };
+    btn.disabled = true; btn.textContent = "กำลังส่ง...";
+    try{
+      var res = await fetch(API, { method:"POST", headers:{ "Content-Type":"application/json" }, body: JSON.stringify(payload) });
+      var data = await res.json().catch(function(){ return {}; });
+      if(!res.ok){ showErr(data.error || "ส่งไม่สำเร็จ กรุณาลองอีกครั้ง"); btn.disabled=false; btn.textContent="ส่งคำตอบ"; return; }
+      form.style.display="none";
+      document.getElementById("thanks").style.display="block";
+      window.scrollTo(0,0);
+    }catch(ex){
+      showErr("สัญญาณอินเทอร์เน็ตมีปัญหา กรุณาลองอีกครั้ง");
+      btn.disabled=false; btn.textContent="ส่งคำตอบ";
+    }
+  });
+})();
+</script>
+</body>
+</html>
